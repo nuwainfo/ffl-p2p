@@ -89,7 +89,7 @@ class ThirdpartyTest(unittest.TestCase):
             (repository / 'Source.c').write_text('local content\n')
             self._commitAll(repository, 'old dependency')
 
-            with self.assertRaisesRegex(RuntimeError, 'expected v1.7.5'):
+            with self.assertRaisesRegex(RuntimeError, 'expected v1.7.6'):
                 Bootstrapper(root).run(fakePlum=True)
 
             self.assertEqual('local content\n', (repository / 'Source.c').read_text())

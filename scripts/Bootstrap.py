@@ -103,8 +103,8 @@ class GitDependency:
 
 
 class Bootstrapper:
-    LIBJUICE_REF = 'v1.7.5'
-    LIBJUICE_COMMIT = '4fa015bb029c254443e01f1ead24360df40ceb2e'
+    LIBJUICE_REF = 'v1.7.6'
+    LIBJUICE_COMMIT = '9924b454794e00237192c799b7d07d9c7b00af2e'
     LIBJUICE_URL = 'https://github.com/paullouisageneau/libjuice.git'
     LIBPLUM_DEFAULT_REF = 'master'
     LIBPLUM_URL = 'https://github.com/paullouisageneau/libplum.git'
@@ -115,10 +115,9 @@ class Bootstrapper:
     VCPKG_REF = '5812244ec0caf8f5ab9f71cac42d98aea6cc53b8'
     VCPKG_URL = 'https://github.com/microsoft/vcpkg.git'
     LIBJUICE_PATCH_SHA256 = '953669385890bd8ae10170ceaedbae3a4af312d415a8c276332e6aeccbf4d556'
-    LIBJUICE_UDP_FAMILY_CACHE_PATCH_SHA256 = '33bbc912db3d0eae9a6859ef6f797bc275a7f997f89240637c0cb1e2fe029ae6'
-    LIBJUICE_UDP_BATCH_PATCH_SHA256 = 'b4a6b5d940114085e16c06d120940401b67d9f8512b581e7bd0581721f827fdb'
+    LIBJUICE_UDP_BATCH_PATCH_SHA256 = '027575698265afd2d2b6a40343023b6bfa5c7bf419e7128a09aaa443a455f4ad'
     LIBJUICE_UDP_RECV_BATCH_HOOK_PATCH_SHA256 = '5586683137be8a1d0e9d433536d716dea5a89ed8342610a4ec63d30f865084de'
-    LIBJUICE_AGGREGATE_BACKPRESSURE_PATCH_SHA256 = 'bc9af7f51fc8c782e9a09112f49ffc3874c6a1cfcf376414187383465eaaa9f1'
+    LIBJUICE_AGGREGATE_BACKPRESSURE_PATCH_SHA256 = '3f19c75cbe57b629b86e38929d447b0a407b274b51a8584f782f4ac4c175d7ff'
     LIBJUICE_DATAPATH_SEND_HOOK_PATCH_SHA256 = '2d6c4b1e691be6dad315261b6578976d208dc13a4e8898ac866aa0ab1f9426d2'
     LIBJUICE_CONSENT_SEND_RETRY_PATCH_SHA256 = '637f1f1883d052655d4db5e92749a359e607c231d6434b64d616615cd7f0d5c2'
     LIBJUICE_FINISH_GATHERING_PATCH_SHA256 = '2d40472dc11c5d665128259e5fbde1bc5af3b1ea7a4b89af9631636372b87453'
@@ -155,11 +154,6 @@ class Bootstrapper:
                 self.thirdparty / 'libjuice',
                 root / 'patches' / 'libjuice' / '0001-FFLNative.patch',
                 self.LIBJUICE_PATCH_SHA256,
-            ),
-            DependencyPatch(
-                self.thirdparty / 'libjuice',
-                root / 'patches' / 'libjuice' / '0002-CacheUDPSocketFamily.patch',
-                self.LIBJUICE_UDP_FAMILY_CACHE_PATCH_SHA256,
             ),
             DependencyPatch(
                 self.thirdparty / 'libjuice',

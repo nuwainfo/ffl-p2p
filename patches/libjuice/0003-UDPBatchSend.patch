@@ -14,10 +14,10 @@ index 9ad490c..ea5e04d 100644
  JUICE_EXPORT juice_state_t juice_get_state(juice_agent_t *agent);
  JUICE_EXPORT int juice_get_selected_candidates(juice_agent_t *agent, char *local, size_t local_size,
 diff --git a/src/agent.c b/src/agent.c
-index d65f3ff..14da4a8 100644
+index 0a29ef0..4a52dc0 100644
 --- a/src/agent.c
 +++ b/src/agent.c
-@@ -834,6 +834,36 @@ int agent_send(juice_agent_t *agent, const char *data, size_t size, int ds) {
+@@ -839,6 +839,36 @@ int agent_send(juice_agent_t *agent, const char *data, size_t size, int ds) {
  	return agent_direct_send(agent, &selected_entry->record, data, size, ds);
  }
  
@@ -55,10 +55,10 @@ index d65f3ff..14da4a8 100644
                        int ds) {
  	return conn_send(agent, dst, data, size, ds);
 diff --git a/src/agent.h b/src/agent.h
-index 7db9043..aac93ac 100644
+index 33fe48d..1fc03b4 100644
 --- a/src/agent.h
 +++ b/src/agent.h
-@@ -182,6 +182,8 @@ int agent_set_local_ice_attributes(juice_agent_t *agent, const char *ufrag, cons
+@@ -184,6 +184,8 @@ int agent_set_local_ice_attributes(juice_agent_t *agent, const char *ufrag, cons
  int agent_add_turn_server(juice_agent_t *agent, const juice_turn_server_t *turn_server);
  int agent_set_remote_gathering_done(juice_agent_t *agent);
  int agent_send(juice_agent_t *agent, const char *data, size_t size, int ds);
@@ -68,10 +68,10 @@ index 7db9043..aac93ac 100644
                        int ds);
  int agent_relay_send(juice_agent_t *agent, agent_stun_entry_t *entry, const addr_record_t *dst,
 diff --git a/src/conn.c b/src/conn.c
-index 307d5b2..eaa9f5e 100644
+index 831d2d5..d3c4c8b 100644
 --- a/src/conn.c
 +++ b/src/conn.c
-@@ -253,6 +253,29 @@ int conn_send(juice_agent_t *agent, const addr_record_t *dst, const char *data,
+@@ -250,6 +250,29 @@ int conn_send(juice_agent_t *agent, const addr_record_t *dst, const char *data,
  	return get_agent_mode_entry(agent)->send_func(agent, dst, data, size, ds);
  }
  
@@ -102,10 +102,10 @@ index 307d5b2..eaa9f5e 100644
  	if (!agent->conn_impl)
  		return;
 diff --git a/src/conn.h b/src/conn.h
-index d86b672..98538ad 100644
+index 7ad6205..8f93701 100644
 --- a/src/conn.h
 +++ b/src/conn.h
-@@ -62,6 +62,8 @@ void conn_unlock(juice_agent_t *agent);
+@@ -61,6 +61,8 @@ void conn_unlock(juice_agent_t *agent);
  int conn_interrupt(juice_agent_t *agent);
  int conn_send(juice_agent_t *agent, const addr_record_t *dst, const char *data, size_t size,
                int ds);
@@ -115,10 +115,10 @@ index d86b672..98538ad 100644
  int conn_get_addrs(juice_agent_t *agent, addr_record_t *records, size_t size);
  
 diff --git a/src/conn_poll.c b/src/conn_poll.c
-index d8e9d65..cb4e1ec 100644
+index 4bb5ee3..f507c82 100644
 --- a/src/conn_poll.c
 +++ b/src/conn_poll.c
-@@ -663,6 +663,40 @@ int conn_poll_send(juice_agent_t *agent, const addr_record_t *dst, const char *d
+@@ -658,6 +658,40 @@ int conn_poll_send(juice_agent_t *agent, const addr_record_t *dst, const char *d
  	return ret;
  }
  
@@ -201,10 +201,10 @@ index 75170ca..adad575 100644
  	if (!agent || (!data && size))
  		return JUICE_ERR_INVALID;
 diff --git a/src/udp.c b/src/udp.c
-index 7693a6a..1f2792f 100644
+index 06dbabc..492f6d0 100644
 --- a/src/udp.c
 +++ b/src/udp.c
-@@ -229,6 +229,61 @@ int udp_sendto(socket_t sock, const char *data, size_t size, const addr_record_t
+@@ -227,6 +227,61 @@ int udp_sendto_family(socket_t sock, int sock_family, const char *data, size_t s
  #endif
  }
  
@@ -267,12 +267,12 @@ index 7693a6a..1f2792f 100644
  	addr_record_t local;
  	if (udp_get_local_addr(sock, AF_UNSPEC, &local) < 0)
 diff --git a/src/udp.h b/src/udp.h
-index 23acd9b..ecc3cf4 100644
+index cbce334..1f90e61 100644
 --- a/src/udp.h
 +++ b/src/udp.h
-@@ -25,6 +25,8 @@ int udp_recvfrom(socket_t sock, char *buffer, size_t size, addr_record_t *src);
- int udp_sendto(socket_t sock, const char *data, size_t size, const addr_record_t *dst);
- int udp_sendto_family(socket_t sock, int socket_family, const char *data, size_t size,
+@@ -26,6 +26,8 @@ int udp_sendto(socket_t sock, const char *data, size_t size, const addr_record_t
+ // sock_family is the socket family from udp_get_family(), or AF_UNSPEC to query it on each call
+ int udp_sendto_family(socket_t sock, int sock_family, const char *data, size_t size,
                        const addr_record_t *dst);
 +int udp_sendto_aggregate(socket_t sock, int socket_family, const char *data, size_t size,
 +                         size_t segment_size, const addr_record_t *dst);
