@@ -103,7 +103,8 @@ class GitDependency:
 
 
 class Bootstrapper:
-    LIBJUICE_REF = 'v1.7.2'
+    LIBJUICE_REF = 'v1.7.5'
+    LIBJUICE_COMMIT = '4fa015bb029c254443e01f1ead24360df40ceb2e'
     LIBJUICE_URL = 'https://github.com/paullouisageneau/libjuice.git'
     LIBPLUM_DEFAULT_REF = 'master'
     LIBPLUM_URL = 'https://github.com/paullouisageneau/libplum.git'
@@ -202,6 +203,17 @@ class Bootstrapper:
     def run(self, force: bool = False, fakePlum: bool = False):
         self.thirdparty.mkdir(exist_ok=True)
         self.libjuice.fetch(force=force)
+        if self.libjuice.ref == self.LIBJUICE_REF:
+            current = subprocess.check_output(
+                ['git', '-C', str(self.libjuice.destination), 'rev-parse', 'HEAD'], text=True,
+            ).strip()
+            if current != self.LIBJUICE_COMMIT:
+                raise RuntimeError(
+                    f'libjuice checkout is {current}, expected {self.LIBJUICE_REF} '
+                    f'({self.LIBJUICE_COMMIT}); move the old checkout aside and bootstrap again: '
+                    f'{self.libjuice.destination}'
+                )
+
         self._applyPatchSeries(self.libjuicePatches)
         if not fakePlum:
             self.libplum.fetch(force=force)

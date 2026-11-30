@@ -81,6 +81,19 @@ class ThirdpartyTest(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, 'not a Git checkout'):
                 dependency.fetch()
 
+    def testOldLibjuiceCheckoutIsNotSilentlyReused(self):
+        with tempfile.TemporaryDirectory() as temporaryDirectory:
+            root = Path(temporaryDirectory)
+            repository = root / 'thirdparty' / 'libjuice'
+            self._initializeRepository(repository)
+            (repository / 'Source.c').write_text('local content\n')
+            self._commitAll(repository, 'old dependency')
+
+            with self.assertRaisesRegex(RuntimeError, 'expected v1.7.5'):
+                Bootstrapper(root).run(fakePlum=True)
+
+            self.assertEqual('local content\n', (repository / 'Source.c').read_text())
+
     def _initializeRepository(self, repository: Path):
         repository.mkdir(parents=True, exist_ok=True)
         subprocess.run(['git', '-C', str(repository), 'init', '-q'], check=True)
